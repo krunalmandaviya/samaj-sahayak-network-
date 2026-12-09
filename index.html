@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samaj Sahayak Network – Surat Business Directory</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+  :root{--blue:#1f5bd8;--navy:#14213d;--ink:#1c2230;--mute:#667085;--line:#e4e7ec;--bg:#f3f4f6;--green:#128a3e;--wa:#1faa59;--amber:#f59e0b;--red:#d63358;--card:#fff;--shadow:0 4px 16px rgba(20,33,61,.08)}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.45 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);transition:background .2s,color .2s}
+  a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+  /* ====== NAVBAR ====== */
+  .topbar{background:var(--navy);color:#c9d1e3;font-size:12px}
+  .topbar .wrap{display:flex;justify-content:space-between;height:32px;align-items:center}
+  .marquee-wrap{overflow:hidden;white-space:nowrap;width:100%;display:flex;align-items:center;position:relative}
+  .marquee-wrap::before,.marquee-wrap::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
+  .marquee-wrap::before{left:0;background:linear-gradient(90deg,var(--navy),rgba(20,33,61,0))}
+  .marquee-wrap::after{right:0;background:linear-gradient(270deg,var(--navy),rgba(20,33,61,0))}
+  .marquee{display:inline-block;white-space:nowrap;animation:marquee 34s linear infinite;padding-left:100%;font-weight:500}
+  .marquee:hover{animation-play-state:paused}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+  .marquee span{margin-right:0;padding-right:44px;position:relative}
+  .marquee span::after{content:"";position:absolute;right:22px;top:50%;transform:translateY(-50%);width:3px;height:3px;border-radius:50%;background:#41537d}
+  .marquee i{margin-right:7px;color:#7ea6ff}
+
+  header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+  .hbar{display:flex;align-items:center;gap:16px;height:72px}
+
+  .logo{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0;cursor:pointer}
+  .logo img{height:44px;width:auto;display:block}
+  .logo-text b{font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.4px;line-height:1.1}
+  .logo-text small{display:block;font-weight:500;font-size:10px;color:var(--mute);text-transform:uppercase;margin-top:2px;letter-spacing:.3px}
+
+  .sbar{flex:1;display:flex;max-width:680px;border:1.5px solid #d0d5dd;border-radius:8px;background:var(--card);height:42px;min-width:0;position:relative;transition:border-color .15s}
+  .sbar .loc{display:flex;align-items:center;gap:6px;padding:0 14px;border-right:1px solid var(--line);color:var(--mute);flex-shrink:0;font-size:13px}
+  .sbar input{flex:1;width:100%;min-width:100px;border:0;outline:0;padding:0 14px;background:transparent;font-size:14px}
+  .sbar button{border:0;background:var(--blue);color:#fff;padding:0 20px;cursor:pointer;flex-shrink:0;border-radius:0 6px 6px 0;font-weight:500;display:flex;align-items:center;gap:6px;font-size:13px;transition:background .15s}
+  .sbar button:hover{background:#1a4bb8}
+  .sbar:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,91,216,.12)}
+
+  .hlinks{margin-left:auto;display:flex;gap:4px;align-items:center;flex-shrink:0}
+  .hlinks a{padding:8px 12px;border-radius:6px;font-weight:500;font-size:13.5px;white-space:nowrap;transition:background .15s;cursor:pointer}
+  .hlinks a:hover{background:var(--bg)}
+  .hlinks .btn-login{background:var(--blue);color:#fff;padding:8px 16px;border-radius:6px;font-weight:600;font-size:13.5px;border:0;cursor:pointer;transition:background .15s;white-space:nowrap}
+  .hlinks .btn-login:hover{background:#1a4bb8}
+  .hlinks .btn-reg{color:var(--green);font-weight:600}
+
+  .bell{position:relative;background:none;border:none;font-size:20px;cursor:pointer;padding:8px;border-radius:6px;color:var(--ink);display:flex;align-items:center}
+  .bell:hover{background:var(--bg)}
+  .bell .dot{position:absolute;top:4px;right:4px;background:var(--red);color:#fff;font-size:9px;min-width:16px;height:16px;border-radius:10px;display:grid;place-items:center;font-weight:700;padding:0 4px}
+
+  .menu-toggle{display:none;background:none;border:0;font-size:24px;cursor:pointer;padding:6px;border-radius:6px;color:var(--ink);margin-left:auto}
+  .menu-toggle:hover{background:var(--bg)}
+
+  /* Mobile Menu Drawer */
+  .mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--card);z-index:100;padding:20px;flex-direction:column;animation:slideDown .2s ease}
+  @keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+  .mobile-menu.open{display:flex}
+  .mobile-menu .mm-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+  .mobile-menu .mm-header b{font-size:18px}
+  .mobile-menu .mm-close{background:none;border:0;font-size:28px;cursor:pointer;padding:4px;line-height:1;color:var(--ink)}
+  .mobile-menu .mm-links{display:flex;flex-direction:column;gap:4px;flex:1}
+  .mobile-menu .mm-links a{padding:14px 16px;border-radius:8px;font-weight:500;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background .15s}
+  .mobile-menu .mm-links a:hover,.mobile-menu .mm-links a:active{background:var(--bg)}
+  .mobile-menu .mm-links a i{width:20px;text-align:center;color:var(--mute);font-size:16px}
+  .mobile-menu .mm-footer{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+  .mobile-menu .mm-footer .btn-login{background:var(--blue);color:#fff;padding:12px;border-radius:8px;font-weight:600;text-align:center;cursor:pointer;border:0;font-size:15px}
+  .mobile-menu .mm-footer .btn-reg{background:var(--green);color:#fff;padding:12px;border-radius:8px;font-weight:600;text-align:center;cursor:pointer;border:0;font-size:15px}
+
+  .mobile-search{display:none;padding:8px 0 10px}
+  .mobile-search .sbar{max-width:none;width:100%;height:44px}
+
+  /* ====== RESPONSIVE NAVBAR ====== */
+  @media(max-width:860px){
+    .hbar{height:60px;gap:10px}
+    .logo img{height:36px}
+    .logo-text b{font-size:15px}
+    .logo-text small{display:none}
+    .hlinks{display:none}
+    /* Hide header search bar on mobile to fix overflow */
+    .hbar > .sbar { display: none !important; }
+    .menu-toggle{display:flex;align-items:center;justify-content:center}
+    .mobile-search{display:block}
+    .mobile-search .sbar{height:42px}
+    .mobile-search .sbar .loc{display:none}
+    .mobile-search .sbar button{padding:0 16px;font-size:12px}
+  }
+  @media(max-width:480px){
+    .hbar{height:54px}
+    .logo img{height:32px}
+    .logo-text b{font-size:13.5px}
+    .mobile-search .sbar{height:40px}
+    .mobile-search .sbar input{font-size:13px;padding:0 10px}
+    .mobile-search .sbar button{padding:0 12px}
+  }
+
+  /* ====== REST OF EXISTING CSS ====== */
+  .hero{background:var(--card);padding:44px 0 34px;border-bottom:1px solid var(--line)}
+  .hero h1{font-size:32px;margin:0 0 6px;letter-spacing:-.6px}
+  .hero p{margin:0 0 22px;color:var(--mute)}
+  .hero .sbar{max-width:860px;height:54px;border-width:2px;border-color:var(--blue);border-radius:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+  .chips span{color:var(--mute);margin-right:4px}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 13px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+  .chip:hover,.chip.on{border-color:var(--blue);color:var(--blue);background:rgba(31,91,216,.08)}
+  h2.t{font-size:20px;margin:0 0 16px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px}
+  h2.t .badge{font-size:11px;background:var(--red);color:#fff;padding:2px 8px;border-radius:20px;font-weight:600}
+  section.blk{padding:28px 0}
+  .cats{display:grid;grid-template-columns:repeat(8,1fr);gap:14px 8px}
+  .cat{text-align:center;cursor:pointer;padding:8px 2px}
+  .cat i{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;margin:0 auto 8px;font-size:26px;font-style:normal}
+  .cat:hover span{color:var(--blue)}.cat span{font-size:13px;font-weight:500}
+  .cat small{display:block;color:var(--mute);font-size:11px}
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .fc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s}
+  .fc:hover{border-color:#b8c4e0;transform:translateY(-2px)}
+  .fc img{width:100%;height:150px;object-fit:cover;display:block}
+  .fc div{padding:12px 14px}.fc h4{margin:0 0 4px;font-size:15px}
+  .deals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .deal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;position:relative;cursor:pointer}
+  .deal:hover{border-color:#b8c4e0}
+  .deal .tag-d{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+  .deal h4{margin:0 0 4px;font-size:16px;padding-right:64px}
+  .deal .biz{color:var(--mute);font-size:12px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .deal .desc{color:var(--ink);opacity:.85;font-size:13px;margin-bottom:12px;min-height:38px}
+  .deal .price{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+  .deal .price b{font-size:20px;color:var(--red)}
+  .deal .price s{color:var(--mute);font-size:13px}
+  .deal .price .off{background:rgba(18,138,62,.12);color:var(--green);font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px}
+  .band{background:var(--navy);color:#fff;border-radius:12px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .band h3{margin:0 0 4px;font-size:20px}.band p{margin:0;color:#b9c3dc}
+  .rate{display:inline-flex;align-items:center;gap:3px;background:var(--green);color:#fff;font-weight:600;font-size:12px;padding:2px 7px;border-radius:5px}
+  .rate.m{background:var(--amber)}
+  .vf{color:var(--blue);font-size:15px}
+  .crumb{font-size:12px;color:var(--mute);padding:14px 0 6px}
+  .crumb a:hover{color:var(--blue)}
+  .lh{font-size:22px;margin:0 0 12px}
+  .fbar{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px;align-items:center}
+  .fbar select{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 12px}
+  .cols{display:grid;grid-template-columns:1fr 310px;gap:18px;align-items:start;padding-bottom:30px}
+  .item{display:grid;grid-template-columns:190px 1fr;gap:16px;padding:14px;margin-bottom:12px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .item img{width:190px;height:150px;object-fit:cover;border-radius:8px;cursor:pointer}
+  .item h3{margin:0;font-size:18px;display:flex;gap:6px;align-items:center;cursor:pointer}
+  .item h3:hover{color:var(--blue)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:7px 0;color:var(--mute);font-size:13px}
+  .tag{background:var(--bg);border-radius:4px;padding:2px 8px;font-size:12px}
+  .open{color:var(--green);font-weight:600}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .like{position:absolute;top:10px;right:10px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;color:var(--mute);transition:all .15s}
+  .like:hover,.like.on{border-color:var(--red);color:var(--red)}
+  .like.on{background:rgba(214,51,88,.1);font-weight:600}
+  .side{position:sticky;top:98px;padding:18px}
+  .side h4{margin:0 0 4px;font-size:16px}.side p{margin:0 0 12px;color:var(--mute);font-size:12px}
+  .f{margin-bottom:11px}.f label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+  .f input,.f select,.f textarea{width:100%;border:1px solid #cfd4dc;border-radius:6px;padding:9px 10px;outline:0;background:var(--card)}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue)}
+  .empty{padding:50px;text-align:center;color:var(--mute)}
+  .gal{display:grid;grid-template-columns:2fr 1fr;gap:6px;height:280px;border-radius:10px;overflow:hidden}
+  .gal img{width:100%;height:100%;object-fit:cover}
+  .gal div{display:grid;grid-template-rows:1fr 1fr;gap:6px}
+  .dh{padding:18px;margin:12px 0}
+  .dh h1{font-size:25px;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+  .tabs{display:flex;border-bottom:1px solid var(--line);margin:0 18px;overflow:auto}
+  .tabs a{padding:12px 16px;font-weight:500;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+  .tabs a:hover,.tabs a.on{color:var(--blue);border-color:var(--blue)}
+  .sec{padding:18px}.sec h3{margin:0 0 10px;font-size:17px}
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .svc div{background:var(--bg);padding:10px 12px;border-radius:6px}.svc i{color:var(--green);margin-right:6px}
+  .rev{border-top:1px solid var(--line);padding:12px 0}
+  .rev:first-child{border-top:0}
+  .rev .rhead{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+  .rev .rhead .date{color:var(--mute);font-size:12px;margin-left:auto}
+  .rev .rtext{color:var(--ink);opacity:.88;margin:4px 0 0}
+  .auth{max-width:440px;margin:36px auto;padding:28px}
+  .auth h2{margin:0 0 4px}.auth .sub{color:var(--mute);margin-bottom:18px}
+  .adm{display:grid;grid-template-columns:200px 1fr;min-height:70vh}
+  .adm aside{background:var(--navy);padding:18px 0}
+  .adm aside a{display:block;padding:10px 20px;color:#b9c3dc;cursor:pointer}.adm aside a.on,.adm aside a:hover{background:#22325a;color:#fff}
+  .adm main{padding:24px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+  .stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.stats b{display:block;font-size:24px}.stats span{color:var(--mute);font-size:12px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:11px 14px;text-align:left;border-top:1px solid var(--line);font-size:13px}th{background:rgba(0,0,0,.03);border:0;color:var(--mute);font-weight:500}
+  .st{padding:2px 8px;border-radius:10px;font-size:11px}.st.a{background:rgba(18,138,62,.12);color:var(--green)}.st.p{background:rgba(245,158,11,.15);color:#9a6200}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:11px 20px;border-radius:8px;z-index:99;display:none;box-shadow:var(--shadow);max-width:92vw}
+  .hlinks .btn.p:hover{background:#1f5bd8!important;border-color:#1f5bd8!important;color:#fff!important}
+
+  /* ====== FOOTER ====== */
+  footer{background:var(--navy);color:#b9c3dc;padding:40px 0 20px;margin-top:20px;font-size:13px}
+  .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:32px}
+  .fg > div:first-child{max-width:320px}
+  footer h5{color:#fff;margin:0 0 14px;font-size:14px;font-weight:600;position:relative;padding-bottom:8px}
+  footer h5::after{content:"";position:absolute;left:0;bottom:0;width:28px;height:2px;background:var(--blue);border-radius:2px}
+  footer a{display:block;margin-bottom:9px;cursor:pointer;transition:color .15s;font-size:13px}
+  footer a:hover{color:#fff}
+  footer a i{margin-right:8px;color:#7ea6ff;width:16px;display:inline-block;text-align:center}
+  .fg > div:first-child{line-height:1.7}
+  .copy{border-top:1px solid #2b3a5e;margin-top:28px;padding-top:16px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .copy .social{display:flex;gap:10px}
+  .copy .social a{margin:0;width:32px;height:32px;border-radius:50%;background:#22325a;display:grid;place-items:center;transition:background .15s}
+  .copy .social a:hover{background:var(--blue);color:#fff}
+  .copy .social a i{margin:0;color:#b9c3dc;font-size:14px}
+  .copy .social a:hover i{color:#fff}
+
+  /* ====== NEW FEATURES CSS ====== */
+  .ac{position:absolute;top:100%;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:0 0 10px 10px;box-shadow:var(--shadow);z-index:60;max-height:320px;overflow:auto;display:none}
+  .ac.on{display:block}
+  .ac div{padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+  .ac div:hover{background:rgba(31,91,216,.06)}
+  .ac .ac-kind{font-size:11px;color:var(--mute);margin-left:auto;background:var(--bg);padding:2px 8px;border-radius:10px}
+  .notif-panel{position:fixed;top:70px;right:16px;width:340px;max-width:92vw;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:80;display:none;overflow:hidden}
+  .notif-panel.on{display:block}
+  .notif-panel header{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;display:flex;align-items:center;justify-content:space-between}
+  .notif-panel .nlist{max-height:360px;overflow:auto}
+  .nitem{padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+  .nitem:hover{background:var(--bg)}
+  .nitem .nt{font-weight:600;font-size:13px;display:flex;gap:8px;align-items:center}
+  .nitem .nd{color:var(--mute);font-size:12px;margin-top:2px}
+  .nitem.unread{background:rgba(31,91,216,.05)}
+  .view-toggle{display:inline-flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+  .view-toggle button{border:0;background:none;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--mute);font-weight:500}
+  .view-toggle button.on{background:var(--blue);color:#fff}
+  .mapview{position:relative;background:linear-gradient(135deg,#dfe9f7,#eef3fb);border-radius:10px;min-height:520px;overflow:hidden;border:1px solid var(--line)}
+  .mapview .road{position:absolute;background:rgba(255,255,255,.55);border-radius:2px}
+  .map-pin{position:absolute;background:var(--blue);color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;cursor:pointer;transform:translate(-50%,-100%);box-shadow:0 3px 10px rgba(31,91,216,.4);white-space:nowrap}
+  .map-pin:hover{background:var(--navy);z-index:5}
+  .map-pin::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:inherit}
+  .map-pin.v{background:var(--green)}
+  .map-pin.v::after{border-top-color:var(--green)}
+  .compare-bar{position:fixed;bottom:0;left:0;right:0;background:var(--navy);color:#fff;padding:10px 16px;display:none;align-items:center;gap:12px;z-index:70;box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+  .compare-bar.on{display:flex}
+  .compare-bar .chips{flex:1;gap:8px;margin:0}
+  .compare-bar .ctag{background:#22325a;padding:5px 12px;border-radius:20px;font-size:12px;display:inline-flex;gap:6px;align-items:center}
+  .compare-bar .ctag button{background:none;border:0;color:#fff;cursor:pointer;font-size:14px;line-height:1;padding:0}
+  .compare-modal{position:fixed;inset:0;background:rgba(10,16,30,.6);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+  .compare-modal.on{display:flex}
+  .compare-modal .cm{background:var(--card);border-radius:14px;width:100%;max-width:900px;max-height:88vh;overflow:auto;padding:20px}
+  .compare-modal table{box-shadow:none}
+  .compare-modal th,.compare-modal td{vertical-align:top}
+  .compare-modal img{width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:6px}
+  .modal{position:fixed;inset:0;background:rgba(10,16,30,.6);z-index:110;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.on{display:flex}
+  .modal .box{background:var(--card);border-radius:14px;width:100%;max-width:460px;max-height:90vh;overflow:auto;padding:22px}
+  .modal .box h3{margin:0 0 4px}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .slot{border:1px solid var(--line);border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;font-size:13px}
+  .slot:hover,.slot.on{border-color:var(--blue);background:rgba(31,91,216,.08);color:var(--blue);font-weight:600}
+  .rating-filter{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+  .rating-filter input{width:110px}
+  .review-form{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;background:var(--bg)}
+  .starpick{display:flex;gap:4px;font-size:22px;color:#d5dae3;cursor:pointer}
+  .starpick i.on{color:var(--amber)}
+  .starpick i:hover{transform:scale(1.15)}
+  .rbar{display:flex;align-items:center;gap:10px;font-size:12px;margin:4px 0;color:var(--mute)}
+  .rbar .track{flex:1;height:6px;background:var(--bg);border-radius:4px;overflow:hidden}
+  .rbar .fill{height:100%;background:var(--amber);border-radius:4px}
+  .skel{background:linear-gradient(90deg,var(--line) 25%,transparent 37%,var(--line) 63%);background-size:400% 100%;animation:sh 1.4s ease infinite;border-radius:6px}
+  @keyframes sh{0%{background-position:100% 0}100%{background-position:-100% 0}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 20px;text-align:center;position:relative;transition:border-color .15s,transform .15s}
+  .step:hover{border-color:#b8c4e0;transform:translateY(-2px)}
+  .step .num{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(31,91,216,.4)}
+  .step i{font-size:38px;color:var(--blue);margin:14px 0 10px;display:inline-block}
+  .step h4{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--mute);font-size:13px;line-height:1.5}
+  .faq{max-width:820px;margin:0 auto}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;transition:border-color .15s}
+  .faq details[open]{border-color:var(--blue)}
+  .faq summary{padding:15px 20px;cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;list-style:none;user-select:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"\F282";font-family:"bootstrap-icons";margin-left:auto;color:var(--mute);transition:transform .2s;font-size:13px}
+  .faq details[open] summary::after{transform:rotate(180deg)}
+  .faq summary:hover{background:var(--bg)}
+  .faq details p{margin:0;padding:0 20px 16px;color:var(--mute);font-size:13px;line-height:1.6}
+  .faq summary i.qicon{color:var(--blue);font-size:16px;flex-shrink:0}
+  .fb{max-width:760px;margin:0 auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .fb h3{margin:0 0 4px;font-size:18px}
+  .fb p.intro{margin:0 0 18px;color:var(--mute);font-size:13px}
+  .fb-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fb-stars{display:flex;gap:6px;font-size:26px;color:#d5dae3;cursor:pointer;margin:4px 0 12px}
+  .fb-stars i.on{color:var(--amber)}
+  .fb-stars i:hover{transform:scale(1.15)}
+  .fb-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .fb-tags label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:20px;font-size:12px;cursor:pointer;background:var(--bg);transition:.15s}
+  .fb-tags label:hover{border-color:var(--blue);color:var(--blue)}
+  .fb-tags input{display:none}
+  .fb-tags input:checked + span{color:var(--blue);font-weight:600}
+  .fb-tags label:has(input:checked){border-color:var(--blue);background:rgba(31,91,216,.08)}
+  .fb-actions{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+  @media(max-width:600px){.fb-row{grid-template-columns:1fr}}
+
+  /* ====== ABOUT PAGE ====== */
+  .about-hero{background:linear-gradient(135deg,var(--navy),#22325a);color:#fff;padding:56px 0 48px;border-bottom:1px solid var(--line)}
+  .about-hero .wrap{max-width:920px;text-align:center}
+  .about-hero .eyebrow{display:inline-block;background:rgba(126,166,255,.15);color:#7ea6ff;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:14px}
+  .about-hero h1{font-size:36px;margin:0 0 12px;letter-spacing:-.8px;line-height:1.15}
+  .about-hero p{font-size:16px;color:#b9c3dc;margin:0 auto;max-width:640px;line-height:1.6}
+
+  .about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-32px auto 0;max-width:920px;position:relative;z-index:2}
+  .about-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center;box-shadow:var(--shadow)}
+  .about-stat b{display:block;font-size:28px;color:var(--blue);font-weight:700;letter-spacing:-.5px}
+  .about-stat span{color:var(--mute);font-size:12.5px;font-weight:500}
+
+  .about-mission{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:56px 0}
+  .about-mission h2{font-size:26px;margin:0 0 14px;letter-spacing:-.5px}
+  .about-mission p{color:var(--mute);line-height:1.7;margin:0 0 14px;font-size:14.5px}
+  .about-mission ul{list-style:none;padding:0;margin:0}
+  .about-mission li{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;color:var(--ink);font-size:14px}
+  .about-mission li i{color:var(--green);font-size:16px;flex-shrink:0;margin-top:2px}
+  .about-visual{background:linear-gradient(135deg,#e8f0ff,#dfe9f7);border-radius:16px;padding:32px;display:grid;place-items:center;min-height:280px;border:1px solid var(--line)}
+  .about-visual i{font-size:96px;color:var(--blue);opacity:.85}
+
+  .about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:56px}
+  .about-value{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 20px;transition:border-color .15s,transform .15s}
+  .about-value:hover{border-color:#b8c4e0;transform:translateY(-2px)}
+  .about-value i{font-size:32px;color:var(--blue);margin-bottom:12px;display:inline-block}
+  .about-value h4{margin:0 0 8px;font-size:16px}
+  .about-value p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.6}
+
+  .about-story{background:var(--card);border-block:1px solid var(--line);padding:56px 0}
+  .about-story .wrap{max-width:820px}
+  .about-story h2{font-size:26px;margin:0 0 16px;letter-spacing:-.5px;text-align:center}
+  .about-story p{color:var(--mute);line-height:1.8;margin:0 0 16px;font-size:14.5px}
+  .about-story p:last-child{margin-bottom:0}
+
+  .about-team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:56px 0}
+  .about-member{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;text-align:center}
+  .about-member .avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#4d7fe0);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700;margin:0 auto 12px;letter-spacing:-1px}
+  .about-member h4{margin:0 0 2px;font-size:16px}
+  .about-member span{color:var(--mute);font-size:12.5px;display:block;margin-bottom:10px}
+  .about-member p{margin:0;color:var(--mute);font-size:13px;line-height:1.55}
+
+  .about-cta{background:var(--navy);color:#fff;border-radius:16px;padding:40px 36px;text-align:center;margin:0 0 56px;box-shadow:0 8px 25px rgba(20,33,61,.12)}
+  .about-cta h2{font-size:26px;margin:0 0 8px;letter-spacing:-.5px}
+  .about-cta p{color:#b9c3dc;margin:0 0 22px;font-size:14.5px}
+  .about-cta .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .about-cta .btn{padding:12px 22px}
+
+  @media(max-width:860px){
+    .about-hero{padding:40px 0 36px}
+    .about-hero h1{font-size:28px}
+    .about-hero p{font-size:15px}
+    .about-stats{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-28px}
+    .about-stat b{font-size:24px}
+    .about-mission{grid-template-columns:1fr;gap:24px;padding:40px 0}
+    .about-mission h2{font-size:22px}
+    .about-visual{min-height:200px;padding:24px}
+    .about-visual i{font-size:72px}
+    .about-values{grid-template-columns:1fr 1fr;padding-bottom:40px}
+    .about-story{padding:40px 0}
+    .about-story h2{font-size:22px}
+    .about-team{grid-template-columns:1fr 1fr;padding:40px 0}
+    .about-cta{padding:32px 24px;margin-bottom:40px}
+    .about-cta h2{font-size:22px}
+  }
+
+  @media(max-width:600px){
+    .about-hero{padding:32px 0 30px}
+    .about-hero h1{font-size:23px;line-height:1.25}
+    .about-hero p{font-size:13.5px}
+    .about-hero .eyebrow{font-size:11px}
+    .about-stats{grid-template-columns:1fr 1fr;gap:10px;margin-top:-24px}
+    .about-stat{padding:16px 10px;border-radius:10px}
+    .about-stat b{font-size:20px}
+    .about-stat span{font-size:11px}
+    .about-mission{padding:32px 0;gap:20px}
+    .about-mission h2{font-size:20px}
+    .about-mission p{font-size:13.5px}
+    .about-mission li{font-size:13px}
+    .about-visual{min-height:160px;padding:20px}
+    .about-visual i{font-size:56px}
+    .about-values{grid-template-columns:1fr;gap:12px;padding-bottom:32px}
+    .about-value{padding:20px 16px}
+    .about-value h4{font-size:15px}
+    .about-value p{font-size:13px}
+    .about-story{padding:32px 0}
+    .about-story h2{font-size:20px}
+    .about-story p{font-size:13.5px;line-height:1.7}
+    .about-team{grid-template-columns:1fr;gap:12px;padding:32px 0}
+    .about-member{padding:20px}
+    .about-cta{padding:26px 18px;margin-bottom:32px;border-radius:12px}
+    .about-cta h2{font-size:19px}
+    .about-cta p{font-size:13px}
+    .about-cta .btns{flex-direction:column}
+    .about-cta .btn{width:100%;justify-content:center}
+  }
+
+  /* ====== RESPONSIVE CONTENT (Below 860px) ====== */
+  @media(max-width:860px){
+    .cats{grid-template-columns:repeat(4,1fr)}
+    .feat{grid-template-columns:repeat(2,1fr)}
+    .deals{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr}
+    .side{position:static}
+    .fg{grid-template-columns:1fr 1fr;gap:26px}
+    .adm{grid-template-columns:1fr}
+    .adm aside{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .band{flex-direction:column;align-items:flex-start}
+    .svc{grid-template-columns:1fr 1fr}
+  }
+
+  @media(max-width:600px){
+    .topbar{display:none}
+    .hero{padding:24px 0 22px}
+    .hero h1{font-size:22px;line-height:1.25}
+    .hero p{font-size:13px;margin-bottom:16px}
+    .hero .sbar{height:48px;border-width:2px}
+    .hero .sbar .loc{display:none}
+    .hero .sbar button{padding:0 16px;font-size:12px}
+    .cats{grid-template-columns:repeat(4,1fr);gap:10px 4px}
+    .cat i{width:48px;height:48px;font-size:21px;border-radius:12px}
+    .cat span{font-size:11.5px}
+    .cat small{font-size:10px}
+    .feat-top{grid-template-columns:repeat(2,1fr)!important;gap:10px}
+    .feat-top .fc img{height:120px}
+    .feat-top .fc div{padding:10px 12px}
+    .feat-top .fc h4{font-size:13.5px;line-height:1.3;margin-bottom:3px}
+    .feat-top .fc .meta{font-size:11.5px;gap:2px 6px;line-height:1.4}
+    .feat-top .fc .meta i{font-size:11px}
+    .feat-top .fc .rate{font-size:10.5px;padding:1px 5px}
+    .feat{grid-template-columns:repeat(3,1fr);gap:8px}
+    .fc img{height:90px}
+    .fc div{padding:8px 9px}
+    .fc h4{font-size:12px;line-height:1.3;margin-bottom:3px}
+    .fc .meta{font-size:10.5px;gap:2px 6px;line-height:1.35}
+    .fc .meta i{font-size:10px}
+    .fc .rate{font-size:10px;padding:1px 5px}
+    .band{padding:20px;text-align:center;align-items:center}
+    .band h3{font-size:17px}
+    .band .btn{width:100%;justify-content:center}
+    .item{grid-template-columns:1fr}
+    .item img{width:100%;height:170px}
+    .gal{grid-template-columns:1fr;height:210px}
+    .gal div{display:none}
+    .slots{grid-template-columns:repeat(2,1fr)}
+    .step{padding:20px 8px 12px;border-radius:8px}
+    .step .num{width:26px;height:26px;font-size:11px;top:-13px}
+    .step i{font-size:24px;margin:8px 0 6px}
+    .step h4{font-size:11.5px;margin:0 0 4px;line-height:1.25}
+    .step p{font-size:10.5px;line-height:1.35;margin:0}
+    .fc > div[style*="text-align:center"]{padding:18px 8px 12px !important}
+    .fc > div[style*="text-align:center"] > i{font-size:26px !important}
+    .fc > div[style*="text-align:center"] > h4{font-size:11.5px !important;margin:8px 0 4px !important;line-height:1.25 !important}
+    .fc > div[style*="text-align:center"] > p{font-size:10.5px !important;line-height:1.35 !important}
+    .faq summary{padding:13px 14px;font-size:13px}
+    .faq details p{padding:0 14px 14px;font-size:12.5px}
+    footer{padding:28px 0 18px;margin-top:14px}
+    .fg{grid-template-columns:1fr 1fr;gap:22px 18px}
+    .fg > div:first-child{grid-column:1 / -1;max-width:none;text-align:center;padding-bottom:16px;border-bottom:1px solid #2b3a5e;margin-bottom:4px}
+    .fg > div:first-child h5{display:none}
+    .fg > div:first-child::before{content:"Samaj Sahayak Network";display:block;font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+    footer h5{font-size:12.5px;margin-bottom:10px;padding-bottom:6px}
+    footer h5::after{width:20px;height:2px}
+    footer a{font-size:12px;margin-bottom:7px}
+    footer a i{font-size:12px;width:14px;margin-right:6px}
+    .copy{flex-direction:column;text-align:center;gap:10px;margin-top:22px;padding-top:14px;font-size:11.5px}
+    .copy .social{gap:8px;justify-content:center}
+    .copy .social a{width:30px;height:30px}
+  }
+  .mobile-menu {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: auto;
+      bottom: 0;
+
+      width: 300px;
+      max-width: 85vw;
+      height: 100vh;
+
+      background: var(--card);
+      z-index: 100;
+      padding: 20px;
+      flex-direction: column;
+
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition: transform 0.3s ease, visibility 0.3s ease;
+  }
+
+  .mobile-menu.open {
+      transform: translateX(0);
+      visibility: visible;
+  }
+
+  @media(max-width:380px){
+    .feat-top{grid-template-columns:repeat(2,1fr)!important;gap:8px}
+    .feat-top .fc img{height:100px}
+    .feat-top .fc h4{font-size:12px}
+    .feat-top .fc .meta{font-size:10.5px}
+    .feat{grid-template-columns:repeat(3,1fr);gap:6px}
+    .fc img{height:75px}
+    .fc h4{font-size:11px}
+    .step i{font-size:20px}
+    .step h4{font-size:10.5px}
+    .step p{font-size:9.5px}
+    .fc > div[style*="text-align:center"]{padding:14px 6px 10px !important}
+    .fc > div[style*="text-align:center"] > i{font-size:22px !important}
+    .fc > div[style*="text-align:center"] > h4{font-size:10.5px !important}
+    .fc > div[style*="text-align:center"] > p{font-size:9.5px !important}
+  }
+
+  /* ===== FEEDBACK SECTION IMPROVEMENTS ===== */
+  .fb {
+    max-width: 760px;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(20, 33, 61, .06);
+  }
+
+  .fb-stars i {
+    transition: color .2s, transform .2s;
+  }
+
+  .fb-tags label {
+    transition: all .2s ease;
+  }
+
+  .fb-tags label:focus-within {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .fb .f input,
+  .fb .f textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 12px;
+    background: var(--card);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  .fb .f input:focus,
+  .fb .f textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(31, 91, 216, .10);
+  }
+
+  /* ===== COMMON BUTTONS ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(20, 33, 61, .10);
+  }
+
+  .btn.p {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+
+  .btn.p:hover {
+    background: #194bb5;
+    border-color: #194bb5;
+  }
+
+  .btn.o {
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .btn.sm {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* ===== OWN A BUSINESS CTA ===== */
+  .band {
+    padding: 32px 36px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(20, 33, 61, .12);
+  }
+
+  .band h3 {
+    font-size: 23px;
+    font-weight: 700;
+  }
+
+  .band .btn {
+    padding: 13px 22px;
+    white-space: nowrap;
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 600px) {
+    .fb {
+      padding: 20px 16px;
+      border-radius: 12px;
+    }
+
+    .fb h3 {
+      font-size: 17px;
+    }
+
+    .fb-actions .btn {
+      flex: 1;
+    }
+
+    .band {
+      padding: 24px 18px;
+      gap: 16px;
+    }
+
+    .band h3 {
+      font-size: 19px;
+    }
+
+    .band p {
+      font-size: 13px;
+    }
+  }
+
+  /* ===== DETAIL PAGE MOBILE RESPONSIVE ===== */
+  @media (max-width: 860px) {
+    /* Detail layout already stacks via .cols, but tighten spacing */
+    #v-detail .cols { gap: 14px; padding-bottom: 20px; }
+    #v-detail .gal { height: 220px; }
+    #v-detail .dh { padding: 16px; margin: 10px 0; }
+    #v-detail .dh h1 { font-size: 20px; line-height: 1.25; }
+    #v-detail .acts { gap: 8px; }
+    #v-detail .acts .btn { flex: 1 1 auto; min-width: 0; }
+    #v-detail .side { position: static; }
+    #v-detail .svc { grid-template-columns: 1fr 1fr; }
+    #v-detail .tabs { margin: 0 12px; }
+    #v-detail .tabs a { padding: 11px 12px; font-size: 13px; }
+    #v-detail .sec { padding: 16px; }
+  }
+
+  @media (max-width: 600px) {
+    /* Gallery: single image, shorter */
+    #v-detail .gal { height: 180px; }
+    #v-detail .gal div { display: none; }
+
+    /* Header card */
+    #v-detail .dh { padding: 14px; }
+    #v-detail .dh h1 { font-size: 18px; }
+    #v-detail .dh .meta { font-size: 12px; gap: 4px 10px; }
+
+    /* Action buttons: full-width stacked rows, 2 per row */
+    #v-detail .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    #v-detail .acts .btn { width: 100%; justify-content: center; padding: 10px 8px; font-size: 12px; }
+    #v-detail .acts .btn.g,
+    #v-detail .acts .btn.w { grid-column: span 2; }
+
+    /* Tabs: horizontal scroll, no wrap */
+    #v-detail .tabs { margin: 0; padding: 0 8px; gap: 0; }
+    #v-detail .tabs a { padding: 11px 10px; font-size: 12.5px; }
+
+    /* Sections */
+    #v-detail .sec { padding: 14px; }
+    #v-detail .sec h3 { font-size: 15px; }
+
+    /* Services grid: single column */
+    #v-detail .svc { grid-template-columns: 1fr; gap: 6px; }
+    #v-detail .svc div { padding: 9px 10px; font-size: 13px; }
+
+    /* Deals inside detail */
+    #v-detail .deal { padding: 14px; }
+    #v-detail .deal h4 { font-size: 14px; }
+    #v-detail .deal .price b { font-size: 17px; }
+
+    /* Reviews */
+    #v-detail .rev .rhead { gap: 6px; font-size: 12px; }
+    #v-detail .rev .rhead .date { margin-left: 0; width: 100%; }
+    #v-detail .rev .rtext { font-size: 13px; }
+    #v-detail #ratingSummary > div { gap: 12px !important; }
+    #v-detail .starpick { font-size: 20px; }
+
+    /* Review form */
+    #v-detail .review-form { padding: 12px; }
+
+    /* Contact sidebar */
+    #v-detail .side { padding: 14px; }
+    #v-detail .side h4 { font-size: 15px; }
+    #v-detail .side .f input,
+    #v-detail .side .f textarea { font-size: 13px; }
+    #v-detail .side .btn { padding: 10px 12px; font-size: 12.5px; }
+  }
+
+  @media (max-width: 380px) {
+    #v-detail .gal { height: 150px; }
+    #v-detail .dh h1 { font-size: 16px; }
+    #v-detail .acts { grid-template-columns: 1fr; }
+    #v-detail .acts .btn.g,
+    #v-detail .acts .btn.w { grid-column: auto; }
+    #v-detail .tabs a { padding: 10px 8px; font-size: 12px; }
+  }
+
+  </style>
+  </head>
+  <body>
+
+  <div class="topbar"><div class="wrap" style="display:block;height:32px;line-height:32px;padding:0;max-width:100%">
+    <div class="marquee-wrap"><div class="marquee">
+      <span><i class="bi bi-patch-check-fill"></i> Verified businesses across Surat — call or WhatsApp directly</span>
+      <span><i class="bi bi-megaphone-fill"></i> List your business free. Zero commission.</span>
+      <span><i class="bi bi-graph-up-arrow"></i> 340+ users already searching for services like yours</span>
+      <span><i class="bi bi-clock-fill"></i> Go live in under 2 minutes with a verified badge</span>
+      <span><i class="bi bi-telephone-fill"></i> Helpline: 0261-0000000 · Mon–Sat, 10 AM – 7 PM</span>
+      <span><i class="bi bi-shield-check"></i> Samaj Sahayak Network — Surat's trusted business directory</span>
+    </div></div>
+  </div></div>
+
+  <header>
+    <div class="wrap hbar">
+      <a class="logo" onclick="go('home')">
+                <img src="logo.png" alt="Samaj Sahayak Network Logo">
+
+        <div class="logo-text"><b>Samaj Sahayak Network</b><small>Surat business directory</small></div>
+      </a>
+
+      <div class="sbar" id="hsearch">
+        <div class="loc"><i class="bi bi-geo-alt-fill"></i>Surat</div>
+        <input id="q2" placeholder="Search businesses, services…" autocomplete="off">
+        <button onclick="search('q2')"><i class="bi bi-search"></i><span class="hide-xs">Search</span></button>
+        <div class="ac" id="ac2"></div>
+      </div>
+
+      <nav class="hlinks">
+        <a onclick="go('list')">All Businesses</a>
+        <a onclick="go('about')">About Us</a>
+        <a class="btn-reg" onclick="go('register')">Register Free</a>
+        <button class="bell" id="bellBtn" title="Notifications"><i class="bi bi-bell"></i><span class="dot">3</span></button>
+        <button class="btn-login" onclick="go('login')">Login</button>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><i class="bi bi-list"></i></button>
+    </div>
+
+    <div class="wrap mobile-search">
+      <div class="sbar">
+        <input id="qMobile" placeholder="Search businesses, services…" autocomplete="off">
+        <button onclick="search('qMobile')"><i class="bi bi-search"></i></button>
+        <div class="ac" id="acMobile"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mm-header">
+      <b>Menu</b>
+      <button class="mm-close" id="mmClose" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="mm-links">
+      <a onclick="go('list');closeMobileMenu()"><i class="bi bi-shop"></i> All Businesses</a>
+      <a onclick="go('about');closeMobileMenu()"><i class="bi bi-info-circle"></i> About Us</a>
+      <a onclick="go('register');closeMobileMenu()"><i class="bi bi-plus-circle" style="color:var(--green)"></i> Register Free</a>
+      <a onclick="go('login');closeMobileMenu()"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+    </div>
+  </div>
+
+  <div class="notif-panel" id="notifPanel">
+    <header><span>Notifications</span><a style="font-size:12px;color:var(--blue);cursor:pointer" onclick="markAllRead()">Mark all read</a></header>
+    <div class="nlist" id="nlist"></div>
+  </div>
+
+  <main id="v-home">
+  <div class="hero"><div class="wrap">
+  <h1>Find trusted local businesses in Surat</h1><p>Call or WhatsApp verified plumbers, doctors, caterers and more, directly.</p>
+  <div class="sbar"><div class="loc"><i class="bi bi-geo-alt-fill"></i>Surat</div>
+    <input id="q1" placeholder="Search for plumber, doctor, salon…" autocomplete="off">
+    <button onclick="search('q1')"><i class="bi bi-search"></i>&nbsp;Search</button>
+    <div class="ac" id="ac1"></div>
+  </div>
+  <div class="chips"><span>Popular:</span><a class="chip" onclick="quick('Plumber')">Plumber</a><a class="chip" onclick="quick('Electrician')">Electrician</a><a class="chip" onclick="quick('Doctor')">Doctor</a><a class="chip" onclick="quick('Caterer')">Caterer</a><a class="chip" onclick="quick('Salon')">Salon</a><a class="chip" onclick="quick('CA')">CA</a></div>
+  </div></div>
+
+  <section class="blk"><div class="wrap"><h2 class="t">Browse by category</h2><div class="cats" id="cats"></div></div></section>
+  <section class="blk" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap"><h2 class="t">Search by area</h2><div class="chips" style="margin:0" id="areas"></div></div></section>
+
+  <section class="blk"><div class="wrap"><h2 class="t">Top rated near you</h2><div class="feat feat-top" id="feat"></div></div></section>
+
+  <section class="blk" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+    <h2 class="t">How it works</h2>
+    <div class="feat" style="padding-top:20px">
+      <div class="step">
+        <div class="num">1</div>
+        <i class="bi bi-search"></i>
+        <h4>Search &amp; discover</h4>
+        <p>Discover local businesses in Surat.  </p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <i class="bi bi-telephone-fill"></i>
+        <h4>Call or WhatsApp</h4>
+        <p>No middlemen. Just direct contact.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <i class="bi bi-star-fill"></i>
+        <h4>Book &amp; review</h4>
+        <p>Book appointments. Share reviews.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="blk"><div class="wrap">
+    <h2 class="t">Why choose Samaj Sahayak Network?</h2>
+    <div class="feat">
+      <div class="fc" style="cursor:default">
+        <div style="padding:26px 20px;text-align:center">
+          <i class="bi bi-patch-check-fill" style="font-size:40px;color:var(--blue)"></i>
+          <h4 style="margin:14px 0 6px">Verified businesses</h4>
+          <p style="color:var(--mute);font-size:13px;margin:0;line-height:1.55">Verified businesses. Trusted connections.</p>
+        </div>
+      </div>
+      <div class="fc" style="cursor:default">
+        <div style="padding:26px 20px;text-align:center">
+          <i class="bi bi-shield-check" style="font-size:40px;color:var(--green)"></i>
+          <h4 style="margin:14px 0 6px">Zero commission</h4>
+          <p style="color:var(--mute);font-size:13px;margin:0;line-height:1.55">Direct contact. Zero hidden charges.</p>
+        </div>
+      </div>
+      <div class="fc" style="cursor:default">
+        <div style="padding:26px 20px;text-align:center">
+          <i class="bi bi-geo-alt-fill" style="font-size:40px;color:var(--red)"></i>
+          <h4 style="margin:14px 0 6px">Local to Surat</h4>
+          <p style="color:var(--mute);font-size:13px;margin:0;line-height:1.55">Explore services across Surat.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+<section class="blk" style="background:var(--card);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="t">Frequently asked questions</h2>
+    <div class="faq">
+
+      <details open>
+        <summary><i class="bi bi-question-circle qicon"></i> How do I find a business on Samaj Sahayak Network?</summary>
+        <p>Search by business name, category or area, or explore listings from the homepage.</p>
+      </details>
+
+      <details>
+        <summary><i class="bi bi-question-circle qicon"></i> Is it free to list my business?</summary>
+        <p>Yes! Business listings are completely free. Register and get approved within 24 hours.</p>
+      </details>
+
+      <details>
+        <summary><i class="bi bi-question-circle qicon"></i> Are the businesses verified?</summary>
+        <p>Yes. Verified businesses display a blue checkmark after our team checks their details.</p>
+      </details>
+
+      <details>
+        <summary><i class="bi bi-question-circle qicon"></i> Do I need to pay to contact a business?</summary>
+        <p>No. Call or WhatsApp businesses directly. No commission or hidden charges.</p>
+      </details>
+
+      <details>
+        <summary><i class="bi bi-question-circle qicon"></i> How do I leave a review?</summary>
+        <p>Visit a business profile, select a star rating, write your feedback and post your review.</p>
+      </details>
+
+      <details>
+        <summary><i class="bi bi-question-circle qicon"></i> Can I compare multiple businesses?</summary>
+        <p>Yes. Compare up to 3 businesses side by side to find the right one.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+  <section class="blk"><div class="wrap">
+    <h2 class="t">Share your feedback</h2>
+    <div class="fb">
+      <h3>Help us improve</h3>
+      <p class="intro">Your feedback makes us better.</p>
+
+      <div class="f" style="margin-bottom:6px"><label>How would you rate your experience?</label></div>
+      <div class="fb-stars" id="fbStars" role="radiogroup" aria-label="Rate your experience">
+        <i class="bi bi-star" data-s="1"></i><i class="bi bi-star" data-s="2"></i><i class="bi bi-star" data-s="3"></i><i class="bi bi-star" data-s="4"></i><i class="bi bi-star" data-s="5"></i>
+      </div>
+
+      <div class="fb-tags" id="fbTags">
+        <label><input type="checkbox" value="Easy to use"><span>Easy to use</span></label>
+        <label><input type="checkbox" value="Found what I needed"><span>Found what I needed</span></label>
+        <label><input type="checkbox" value="Verified businesses"><span>Verified businesses</span></label>
+        <label><input type="checkbox" value="Fast response"><span>Fast response</span></label>
+        <label><input type="checkbox" value="Needs improvement"><span>Needs improvement</span></label>
+      </div>
+
+      <div class="fb-row">
+        <div class="f"><label>Your name (optional)</label><input id="fbName" placeholder="Full name"></div>
+        <div class="f"><label>Mobile or email (optional)</label><input id="fbContact" placeholder="So we can follow up"></div>
+      </div>
+      <div class="f"><label>Your message</label><textarea id="fbMsg" rows="4" placeholder="Tell us more…"></textarea></div>
+
+      <div class="fb-actions">
+        <button class="btn p" onclick="submitFeedback()"><i class="bi bi-send"></i> Submit feedback</button>
+        <button class="btn" onclick="resetFeedback()">Clear</button>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="blk" style="padding-top:0"><div class="wrap"><div class="band"><div><h3>Own a business in Surat?</h3><p>Get listed for free and receive calls and enquiries from nearby customers.</p></div><button class="btn p" onclick="go('register')">Add your business</button></div></div></section>
+  </main>
+
+  <!-- ============ ABOUT US ============ -->
+  <main id="v-about" style="display:none">
+    <div class="about-hero">
+      <div class="wrap">
+        <span class="eyebrow">About Us</span>
+        <h1>Connecting Surat with trusted local businesses</h1>
+        <p>Samaj Sahayak Network is Surat's community-driven directory — built to help people find verified local services and help small businesses get discovered, without middlemen or commission.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="about-stats">
+        <div class="about-stat"><b>340+</b><span>Registered users</span></div>
+        <div class="about-stat"><b>126</b><span>Listed businesses</span></div>
+        <div class="about-stat"><b>8</b><span>Areas of Surat</span></div>
+        <div class="about-stat"><b>98</b><span>Verified listings</span></div>
+      </div>
+    </div>
+
+    <section class="blk"><div class="wrap">
+      <div class="about-mission">
+        <div>
+          <h2>Our mission</h2>
+          <p>We believe every local business in Surat deserves to be found — and every customer deserves a trusted, direct connection. Samaj Sahayak Network exists to make that happen, simply and transparently.</p>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i> Help people discover verified local services quickly</li>
+            <li><i class="bi bi-check-circle-fill"></i> Give small businesses a free, powerful digital presence</li>
+            <li><i class="bi bi-check-circle-fill"></i> Keep every connection direct — no middlemen, no commission</li>
+            <li><i class="bi bi-check-circle-fill"></i> Build trust through real reviews from the community</li>
+          </ul>
+        </div>
+        <div class="about-visual"><i class="bi bi-people-fill"></i></div>
+      </div>
+    </div></section>
+
+    <section class="blk" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+      <h2 class="t">What we stand for</h2>
+      <div class="about-values">
+        <div class="about-value">
+          <i class="bi bi-patch-check-fill"></i>
+          <h4>Trust first</h4>
+          <p>Every listing is reviewed before it goes live, and verified businesses carry a blue badge so you know who you're dealing with.</p>
+        </div>
+        <div class="about-value">
+          <i class="bi bi-shield-check"></i>
+          <h4>Zero commission</h4>
+          <p>We never take a cut from your service. Call or WhatsApp businesses directly — you pay them, not us.</p>
+        </div>
+        <div class="about-value">
+          <i class="bi bi-geo-alt-fill"></i>
+          <h4>Hyperlocal</h4>
+          <p>Built for Surat, by people who know Surat — from Adajan and Vesu to Varachha and Udhna.</p>
+        </div>
+        <div class="about-value">
+          <i class="bi bi-people-fill"></i>
+          <h4>Community-driven</h4>
+          <p>Real reviews from real customers help the whole community make better choices every day.</p>
+        </div>
+        <div class="about-value">
+          <i class="bi bi-lightning-charge-fill"></i>
+          <h4>Simple &amp; fast</h4>
+          <p>Find a business, contact them, book an appointment — all in a few taps, no sign-up required.</p>
+        </div>
+        <div class="about-value">
+          <i class="bi bi-heart-fill" style="color:var(--red)"></i>
+          <h4>Made for samaj</h4>
+          <p>Rooted in the values of community service and mutual support that make our samaj strong.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="about-story"><div class="wrap">
+      <h2>Our story</h2>
+      <p>Samaj Sahayak Network started with a simple observation: finding a reliable plumber, doctor, or caterer in Surat often meant asking around in WhatsApp groups or relying on word-of-mouth. Small businesses, meanwhile, struggled to be found online without paying for expensive ads.</p>
+      <p>We built this platform to bridge that gap — a free, verified, community-first directory where anyone can discover trusted local services and where every business, big or small, gets a fair chance to be seen.</p>
+      <p>Today we connect hundreds of users with verified businesses across eight areas of Surat, and we're growing every day — with one goal: to make sure no good local business goes unnoticed, and no customer has to guess who to trust.</p>
+    </div></section>
+
+    <section class="blk"><div class="wrap">
+      <h2 class="t">The people behind it</h2>
+      <div class="about-team">
+        <div class="about-member">
+          <div class="avatar">SS</div>
+          <h4>Samaj Sahayak Team</h4>
+          <span>Founders</span>
+          <p>Building a trusted, free directory for Surat's local businesses and the people who need them.</p>
+        </div>
+        <div class="about-member">
+          <div class="avatar">VR</div>
+          <h4>Verification Team</h4>
+          <span>Trust &amp; Quality</span>
+          <p>Reviewing every listing and verifying business details so you can contact with confidence.</p>
+        </div>
+        <div class="about-member">
+          <div class="avatar">CS</div>
+          <h4>Community Support</h4>
+          <span>Customer Care</span>
+          <p>Helping users and business owners get the most out of the platform, every day.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+      <div class="about-cta">
+        <h2>Ready to join the community?</h2>
+        <p>Whether you're looking for a trusted local service or want to list your business for free — you're in the right place.</p>
+        <div class="btns">
+          <button class="btn p" onclick="go('register')"><i class="bi bi-plus-circle"></i> Add your business</button>
+          <button class="btn" style="background:transparent;color:#fff;border-color:#33436b" onclick="go('list')"><i class="bi bi-shop"></i> Browse businesses</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <main id="v-list" style="display:none"><div class="wrap">
+  <div class="crumb"><a onclick="go('home')">Home</a> › Surat › <span id="bc">All businesses</span></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <h1 class="lh" id="lt" style="margin:0">Businesses in Surat</h1>
+  </div>
+
+  <div class="fbar" style="margin-top:12px">
+  <select id="fc" onchange="S.cat=this.value;draw()"></select>
+  <select id="fa" onchange="S.area=this.value;draw()"></select>
+  <a class="chip" id="cv" onclick="S.ver=!S.ver;draw()"><i class="bi bi-patch-check-fill vf"></i> Verified</a>
+  <label class="rating-filter"><i class="bi bi-star-fill" style="color:var(--amber)"></i> Min rating
+    <input type="range" id="minRating" min="0" max="5" step="0.5" value="0" oninput="S.minR=+this.value;draw()">
+    <b id="minRLbl" style="color:var(--ink)">Any</b>
+  </label>
+  <select id="so" onchange="S.sort=this.value;draw()"><option value="rec">Sort: Recommended</option><option value="rat">Rating: high to low</option><option value="az">Name A–Z</option><option value="likes">Most liked</option></select>
+  </div>
+  <div class="cols"><div id="res"></div><div id="mapwrap" style="display:none"><div class="mapview" id="mapview"></div></div>
+  <aside class="card side"><h4>Get best quotes</h4><p>Tell us what you need and businesses will call you back.</p>
+  <div class="f"><label>Your name</label><input id="en"></div><div class="f"><label>Mobile number</label><input id="em" type="tel"></div><div class="f"><label>Requirement</label><textarea id="er" rows="3"></textarea></div>
+  <button class="btn p" style="width:100%;justify-content:center" onclick="enquire()">Send enquiry</button></aside></div>
+  </div></main>
+
+  <main id="v-detail" style="display:none"><div class="wrap">
+  <div class="crumb"><a onclick="go('home')">Home</a> › <a onclick="go('list')">Businesses</a> › <span id="dbc"></span></div>
+
+  <div class="cols"><div>
+  <div class="gal" id="dg"></div>
+  <div class="card dh"><h1 id="dn"></h1><div class="meta" id="dm"></div><div class="acts" id="da"></div></div>
+  <div class="card"><div class="tabs" id="tabs">
+  <a class="on" data-tab="s-about">About</a>
+  <a data-tab="s-svc">Services</a>
+  <a data-tab="s-deals">Deals</a>
+  <a data-tab="s-rev">Reviews <span id="revCount" style="color:var(--mute);font-weight:400"></span></a>
+  </div>
+  <div class="sec" id="s-about"><h3>About</h3><p id="dab" style="color:var(--ink);opacity:.88;margin:0"></p></div>
+  <div class="sec" id="s-svc" style="padding-top:0"><h3>Services</h3><div class="svc" id="ds"></div></div>
+  <div class="sec" id="s-deals" style="padding-top:0;display:none"><h3>Daily deals</h3><div id="ddeals"></div></div>
+  <div class="sec" id="s-rev" style="padding-top:0;display:none">
+    <h3>Reviews &amp; ratings</h3>
+    <div id="ratingSummary"></div>
+    <div class="review-form" id="reviewForm">
+      <b style="font-size:13px">Write a review</b>
+      <div class="starpick" id="starpick" style="margin:6px 0">
+        <i class="bi bi-star" data-s="1"></i><i class="bi bi-star" data-s="2"></i><i class="bi bi-star" data-s="3"></i><i class="bi bi-star" data-s="4"></i><i class="bi bi-star" data-s="5"></i>
+      </div>
+      <div class="f"><textarea id="revText" rows="2" placeholder="Share your experience…"></textarea></div>
+      <button class="btn p sm" onclick="submitReview()">Post review</button>
+    </div>
+    <div id="dr"></div>
+  </div></div>
+  </div>
+  <aside class="card side">
+  <h4>Contact</h4><p id="dad"></p>
+  <div class="f"><label>Your mobile</label><input type="tel"></div><div class="f"><label>Message</label><textarea rows="3"></textarea></div>
+  <button class="btn p" style="width:100%;justify-content:center" onclick="toast('Enquiry sent')">Send enquiry</button>
+  <button class="btn o" style="width:100%;justify-content:center;margin-top:8px" onclick="openBooking()"><i class="bi bi-calendar-check"></i> Book appointment</button>
+  </aside>
+  </div></div></main>
+
+  <main id="v-register" style="display:none"><div class="card auth"><h2>Add your business</h2><div class="sub">Free listing. Reviewed within 24 hours.</div>
+  <div class="f"><label>Business name</label><input id="rb"></div>
+  <div class="f"><label>Category</label><select id="rc"></select></div>
+  <div class="f"><label>Area</label><select id="ra"></select></div>
+  <div class="f"><label>Mobile number</label><input type="tel"></div>
+  <div class="f"><label>Address</label><textarea rows="2"></textarea></div>
+  <button class="btn p" style="width:100%;justify-content:center" onclick="reg()">Submit for review</button></div></main>
+
+  <main id="v-login" style="display:none"><div class="card auth"><h2>Owner login</h2><div class="sub">Manage your listing and enquiries.</div>
+  <div class="f"><label>Mobile or email</label><input></div><div class="f"><label>Password</label><input type="password"></div>
+  <button class="btn p" style="width:100%;justify-content:center" onclick="toast('Demo only: connect to your PHP/MySQL login')">Login</button>
+  <p style="text-align:center;color:var(--mute);margin:16px 0 0">New here? <a style="color:var(--blue);cursor:pointer" onclick="go('register')">Add your business</a></p></div></main>
+
+  <main id="v-admin" style="display:none"><div class="adm"><aside><a class="on">Dashboard</a><a>Businesses</a><a>Categories</a><a>Areas</a><a>Users</a><a onclick="go('home')">Exit admin</a></aside>
+  <main><h2 style="margin:0">Dashboard</h2>
+  <div class="stats"><div><b>126</b><span>Total listings</span></div><div><b>98</b><span>Approved</span></div><div><b>18</b><span>Pending review</span></div><div><b>340</b><span>Registered users</span></div></div>
+  <table><thead><tr><th>Business</th><th>Category</th><th>Area</th><th>Status</th><th></th></tr></thead><tbody id="at"></tbody></table></main></div></main>
+
+  <footer><div class="wrap"><div class="fg">
+    <div><h5>Samaj Sahayak Network</h5>Surat's local directory for finding trusted businesses, professionals and services.</div>
+    <div><h5>Explore</h5>
+      <a href="#list" onclick="go('list')">All businesses</a>
+      <a href="#about" onclick="go('about')">About us</a>
+      <a href="#register" onclick="go('register')">Free listing</a>
+      <a href="#login" onclick="go('login')">Owner login</a>
+    </div>
+    <div><h5>Popular</h5>
+      <a href="#list" onclick="quick('Plumber')">Plumbers in Surat</a>
+      <a href="#list" onclick="quick('Doctor')">Doctors in Surat</a>
+      <a href="#list" onclick="quick('Caterer')">Caterers in Surat</a>
+      <a href="#list" onclick="quick('Electrician')">Electricians in Surat</a>
+    </div>
+    <div><h5>Contact</h5>
+      <a onclick="toast('Surat, Gujarat')"><i class="bi bi-geo-alt-fill"></i> Surat, Gujarat</a>
+      <a href="mailto:ssn@gmail.com"><i class="bi bi-envelope-fill"></i> ssn@gmail.com</a>
+      <a href="tel:02610000000"><i class="bi bi-telephone-fill"></i> 0261-0000000</a>
+    </div>
+  </div>
+  <div class="copy">
+    <span>© 2026 Samaj Sahayak Network. All rights reserved.</span>
+    <div class="social">
+      <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+      <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+      <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+    </div>
+  </div>
+  </div></footer>
+
+  <div class="compare-bar" id="compareBar">
+    <span style="font-size:12px;font-weight:600">Compare:</span>
+    <div class="chips" id="compareChips"></div>
+    <button class="btn sm p" onclick="openCompare()">Compare now</button>
+    <button class="btn sm" style="background:transparent;color:#fff;border-color:#33436b" onclick="clearCompare()">Clear</button>
+  </div>
+  <div class="compare-modal" id="compareModal" onclick="if(event.target===this)closeCompare()">
+    <div class="cm" id="compareBody"></div>
+  </div>
+
+  <div class="modal" id="bookingModal" onclick="if(event.target===this)closeBooking()">
+    <div class="box" id="bookingBody"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  /* ================= DATA ================= */
+  const IMG=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=75`;
+  const B=[
+  {id:1,name:"ABC Plumbing Services",cat:"Home Services",sub:"Plumber",area:"Adajan",ph:"9876500001",v:1,r:4.8,n:126,img:IMG("1581578731548-c64695cc6952"),svc:["Pipe repair","Bathroom fitting","Leak detection"],since:2012,likes:24},
+  {id:2,name:"Shree Electric Works",cat:"Home Services",sub:"Electrician",area:"Vesu",ph:"9876500002",v:1,r:4.6,n:89,img:IMG("1621905252507-b35492cc74b4"),svc:["Wiring","Fan & light fitting","Inverter setup"],since:2015,likes:18},
+  {id:3,name:"Dr. Mehta Family Clinic",cat:"Medical",sub:"Doctor",area:"Piplod",ph:"9876500003",v:1,r:4.9,n:212,img:IMG("1538108149393-fbbd81895907"),svc:["General checkup","Vaccination","Health camps"],since:2008,likes:56},
+  {id:4,name:"Patel & Associates",cat:"Professional",sub:"CA",area:"Athwa",ph:"9876500004",v:0,r:4.3,n:41,img:IMG("1450101499163-c8848c66ca85"),svc:["GST filing","Income tax","Audit"],since:2016,likes:9},
+  {id:5,name:"Glow Studio Salon",cat:"Beauty & Salon",sub:"Salon",area:"Adajan",ph:"9876500005",v:0,r:4.4,n:75,img:IMG("1560066984-138dadb4c035"),svc:["Haircut","Bridal makeup","Facial"],since:2019,likes:31},
+  {id:6,name:"Annapurna Caterers",cat:"Food & Dining",sub:"Caterer",area:"Varachha",ph:"9876500006",v:1,r:4.7,n:158,img:IMG("1555244162-803834f70033"),svc:["Weddings","Samaj events","Tiffin service"],since:2010,likes:42},
+  {id:7,name:"Surat Mobile Repairs",cat:"Home Services",sub:"Mobile Repair",area:"Katargam",ph:"9876500007",v:1,r:4.8,n:104,img:IMG("1511707171634-5f897ff02aa9"),svc:["Screen replacement","Battery change","Software fix"],since:2017,likes:37},
+  {id:8,name:"Green Leaf Yoga Studio",cat:"Beauty & Salon",sub:"Yoga & Wellness",area:"Vesu",ph:"9876500008",v:1,r:4.9,n:67,img:IMG("1544367567-0f2fcb009e0b"),svc:["Hatha yoga","Meditation","Personal training"],since:2020,likes:29},
+  {id:9,name:"Shah Textiles",cat:"Textile",sub:"Fabric Wholesaler",area:"Udhna",ph:"9876500009",v:1,r:4.7,n:143,img:IMG("1558769132-cb1aea458c5e"),svc:["Saree wholesale","Fabric dyeing","Bulk orders"],since:2009,likes:48},
+  {id:10,name:"QuickMove Packers",cat:"Transport",sub:"Packers & Movers",area:"Althan",ph:"9876500010",v:1,r:4.6,n:92,img:IMG("1600518464441-9154a4dea21b"),svc:["Home shifting","Office relocation","Vehicle transport"],since:2014,likes:21},
+  {id:11,name:"Sunrise Dental Care",cat:"Medical",sub:"Dentist",area:"Piplod",ph:"9876500011",v:1,r:4.8,n:181,img:IMG("1606811971618-4486d14f3f99"),svc:["Root canal","Teeth cleaning","Braces"],since:2013,likes:53},
+  {id:12,name:"Raj Builders & Contractors",cat:"Construction",sub:"Contractor",area:"Varachha",ph:"9876500012",v:1,r:4.7,n:58,img:IMG("1503387762-592deb58ef4e"),svc:["Home construction","Renovation","Interior work"],since:2011,likes:19},
+  {id:13,name:"Surat Fitness Hub",cat:"Beauty & Salon",sub:"Gym & Fitness",area:"Piplod",ph:"9876500013",v:1,r:4.8,n:95,img:IMG("1534438327276-14e5300c3a48"),svc:["Personal training","Cardio","Weight training"],since:2018,likes:44},
+  {id:14,name:"Meera Beauty Parlour",cat:"Beauty & Salon",sub:"Beauty Parlour",area:"Adajan",ph:"9876500014",v:0,r:4.5,n:62,img:IMG("1522337360788-8b13dee7a37e"),svc:["Threading","Waxing","Bridal packages"],since:2020,likes:17},
+  {id:15,name:"Krishna Dental Clinic",cat:"Medical",sub:"Dentist",area:"Vesu",ph:"9876500015",v:1,r:4.7,n:88,img:IMG("1588776814546-1ffcf47267a5"),svc:["Teeth whitening","Implants","Kids dentistry"],since:2015,likes:35}];
+  const C=[["Home Services","bi-tools","#e8f0ff","#1f5bd8"],["Medical","bi-heart-pulse","#ffe9ec","#d63358"],["Professional","bi-briefcase","#fff2d9","#b57400"],["Beauty & Salon","bi-scissors","#f6e8ff","#8a3fc4"],["Food & Dining","bi-cup-hot","#e3f6ea","#128a3e"],["Transport","bi-truck","#e0f5fb","#0b7f9c"],["Construction","bi-bricks","#ffeadd","#c4501a"],["Textile","bi-layers","#eaeefc","#3b4fb8"]];
+  const A=["Adajan","Vesu","Varachha","Katargam","Piplod","Athwa","Udhna","Althan"];
+  const D=[
+  {id:1,bid:1,title:"Full home plumbing checkup",desc:"Complete inspection of taps, pipes & drainage with minor fixes included.",price:499,mrp:999,off:"50% OFF"},
+  {id:2,bid:3,title:"Free health checkup camp",desc:"BP, sugar & BMI screening. Walk-in, no appointment needed.",price:0,mrp:300,off:"FREE"},
+  {id:3,bid:5,title:"Haircut + facial combo",desc:"Haircut, wash, blow-dry and a refreshing fruit facial.",price:599,mrp:1200,off:"50% OFF"},
+  {id:4,bid:6,title:"Samaj event catering",desc:"Veg thali starting at ₹199/plate for 100+ guests. Includes service.",price:199,mrp:299,off:"33% OFF"},
+  {id:5,bid:2,title:"AC servicing & gas check",desc:"Deep clean, filter wash, gas pressure check. Any split AC.",price:399,mrp:699,off:"43% OFF"},
+  {id:6,bid:4,title:"GST filing first year",desc:"GST registration + first 3 returns filing for new businesses.",price:1499,mrp:3000,off:"50% OFF"}];
+
+  /* ================= STATE ================= */
+  const S={q:"",cat:"",area:"",ver:0,minR:0,sort:"rec",curView:"home",view:"list",compare:[]};
+  const LIKES=new Set();
+  const SEED_REVIEWS = {
+    1:[["Rakesh S.","Quick response and fair price. Would recommend.","2 days ago",5],["Neha P.","Professional work, reached on time.","1 week ago",5],["Amit V.","Good service but slightly delayed.","2 weeks ago",4]],
+    3:[["Meera J.","Very patient doctor, kids love her.","3 days ago",5],["Karan M.","Great clinic, minimal wait.","5 days ago",5]],
+    6:[["Falguni P.","Amazing food for our samaj event!","1 day ago",5],["Dhruv P.","Good taste, service was smooth.","2 weeks ago",4]],
+    11:[["Priya V.","Painless root canal, very gentle.","1 week ago",5]]
+  };
+  const USER_REVIEWS = JSON.parse(localStorage.getItem('ssn_reviews')||'{}');
+  const NOTIFS = [
+    {id:1,title:"New deal near you",desc:"50% off plumbing checkup in Adajan",time:"5 min ago",unread:true,icon:"bi-tag-fill"},
+    {id:2,title:"Your review helped 12 people",desc:"Thanks for rating ABC Plumbing",time:"1 hr ago",unread:true,icon:"bi-hand-thumbs-up-fill"},
+    {id:3,title:"New business in Vesu",desc:"Green Leaf Yoga Studio joined",time:"3 hr ago",unread:true,icon:"bi-shop"},
+    {id:4,title:"Appointment confirmed",desc:"Sunrise Dental, tomorrow 10:30 AM",time:"Yesterday",unread:false,icon:"bi-calendar-check-fill"}
+  ];
+
+  const $=i=>document.getElementById(i);
+  const opts=(l,f)=>`<option value="">${f}</option>`+l.map(x=>`<option>${x}</option>`).join("");
+  const star=b=>`<span class="rate ${b.r<4.4?'m':''}">${b.r} <i class="bi bi-star-fill" style="font-size:10px"></i></span> <span>${b.n} ratings</span>`;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2400)}
+
+  /* ================= PERSISTENCE ================= */
+  function saveLikes(){localStorage.setItem('ssn_likes',JSON.stringify([...LIKES]))}
+  function loadLikes(){try{JSON.parse(localStorage.getItem('ssn_likes')||'[]').forEach(x=>LIKES.add(+x))}catch(e){}}
+
+  /* ================= NOTIFICATIONS ================= */
+  function renderNotifs(){const n=$("nlist");n.innerHTML=NOTIFS.map(x=>`<div class="nitem ${x.unread?'unread':''}" onclick="readNotif(${x.id})"><div class="nt"><i class="bi ${x.icon}" style="color:var(--blue)"></i>${esc(x.title)}</div><div class="nd">${esc(x.desc)}</div><div class="nd" style="font-size:11px;margin-top:4px">${x.time}</div></div>`).join("");const dot=$("bellBtn").querySelector('.dot');const un=NOTIFS.filter(x=>x.unread).length;dot.textContent=un;dot.style.display=un?'grid':'none'}
+  function readNotif(id){const n=NOTIFS.find(x=>x.id===id);if(n)n.unread=false;renderNotifs()}
+  function markAllRead(){NOTIFS.forEach(x=>x.unread=false);renderNotifs()}
+  $("bellBtn").onclick=e=>{e.stopPropagation();$("notifPanel").classList.toggle('on')};
+  document.addEventListener('click',e=>{if(!e.target.closest('#notifPanel,#bellBtn'))$("notifPanel").classList.remove('on')});
+
+  /* ================= MOBILE MENU ================= */
+  const mm = $("mobileMenu");
+  $("menuToggle").onclick = () => { mm.classList.add("open"); document.body.style.overflow = "hidden"; };
+  $("mmClose").onclick = () => closeMobileMenu();
+  function closeMobileMenu() { mm.classList.remove("open"); document.body.style.overflow = ""; }
+  mm.addEventListener("click", e => { if (e.target === mm) closeMobileMenu(); });
+
+  /* ================= AUTOCOMPLETE ================= */
+  function bindAC(inputId,acId){
+    const inp=$(inputId),ac=$(acId);
+    inp.addEventListener('input',()=>{
+      const v=inp.value.trim().toLowerCase();if(!v){ac.classList.remove('on');return}
+      const biz=B.filter(b=>[b.name,b.cat,b.sub,b.area].join(' ').toLowerCase().includes(v)).slice(0,5);
+      const cats=C.filter(c=>c[0].toLowerCase().includes(v)).slice(0,3);
+      const areas=A.filter(a=>a.toLowerCase().includes(v)).slice(0,3);
+      let html='';
+      biz.forEach(b=>html+=`<div onclick="detail(${b.id});this.parentNode.classList.remove('on')"><i class="bi bi-shop" style="color:var(--blue)"></i>${esc(b.name)}<span class="ac-kind">${esc(b.area)}</span></div>`);
+      cats.forEach(c=>html+=`<div onclick="catGo('${c[0]}');this.parentNode.classList.remove('on')"><i class="bi ${c[1]}" style="color:${c[3]}"></i>${esc(c[0])}<span class="ac-kind">Category</span></div>`);
+      areas.forEach(a=>html+=`<div onclick="areaGo('${a}');this.parentNode.classList.remove('on')"><i class="bi bi-geo-alt" style="color:var(--green)"></i>${esc(a)}<span class="ac-kind">Area</span></div>`);
+      if(!html)html=`<div style="color:var(--mute);cursor:default">No suggestions — press Enter to search</div>`;
+      ac.innerHTML=html;ac.classList.add('on');
+    });
+    document.addEventListener('click',e=>{if(!e.target.closest('#'+inputId+',#'+acId))ac.classList.remove('on')});
+  }
+
+  /* ================= SEARCH ================= */
+  function syncBoxes(v){if($("q1"))$("q1").value=v;if($("q2"))$("q2").value=v;if($("qMobile"))$("qMobile").value=v}
+  function search(id){const el=$(id);const raw=el?el.value:"";S.q=raw.trim().toLowerCase();S.cat="";S.area="";syncBoxes(raw);go("list")}
+  function quick(w){S.q=w.toLowerCase();S.cat="";S.area="";syncBoxes(w);go("list")}
+  function catGo(c){S.q="";S.cat=c;S.area="";syncBoxes("");go("list")}
+  function areaGo(a){S.q="";S.cat="";S.area=a;syncBoxes("");go("list")}
+  function clearSearch(){S.q="";S.cat="";S.area="";S.ver=0;S.minR=0;S.sort="rec";syncBoxes("");$("minRating").value=0;$("minRLbl").textContent="Any";draw()}
+  ["q1","q2","qMobile"].forEach(id=>{const el=$(id);if(!el)return;el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();search(id)}if(e.key==="Escape"){el.value=""}})}) ;
+
+  /* ================= NAVIGATION ================= */
+  function go(v,push=true){
+    if(v===S.curView&&push)return;
+    ["home","list","detail","register","login","admin","about"].forEach(x=>$("v-"+x).style.display=(x==v?"block":"none"));
+    const hs=$("hsearch");hs.style.display=(v==="home"||v==="about")?"none":"flex";
+    document.querySelector("footer").style.display=(v=="admin"?"none":"block");
+    window.scrollTo(0,0);if(v=="list")draw();
+    S.curView=v;
+    if(push&&location.hash!=="#"+v)history.pushState({view:v},"","#"+v);
+  }
+
+  /* ================= LIKE ================= */
+  function toggleLike(id,evt){if(evt)evt.stopPropagation();const b=B.find(x=>x.id==id);
+    if(LIKES.has(id)){LIKES.delete(id);b.likes=Math.max(0,b.likes-1)}else{LIKES.add(id);b.likes++}
+    saveLikes();toast(LIKES.has(id)?"Added to favourites ❤️":"Removed from favourites");
+    if($("v-list").style.display!="none")draw();
+    if($("v-detail").style.display!="none")detail(id,false);
+    if($("v-home").style.display!="none"){renderFeat()}
+  }
+
+  /* ================= COMPARE ================= */
+  function toggleCompare(id,evt){if(evt)evt.stopPropagation();
+    const i=S.compare.indexOf(id);
+    if(i>=0)S.compare.splice(i,1);
+    else{if(S.compare.length>=3)return toast("You can compare up to 3 businesses");
+      S.compare.push(id);toast("Added to compare ("+S.compare.length+"/3)")}
+    renderCompareBar();
+  }
+  function renderCompareBar(){const bar=$("compareBar");if(!S.compare.length){bar.classList.remove('on');return}
+    bar.classList.add('on');$("compareChips").innerHTML=S.compare.map(id=>{const b=B.find(x=>x.id==id);return`<span class="ctag">${esc(b.name)} <button onclick="toggleCompare(${id})">&times;</button></span>`}).join("")}
+  function clearCompare(){S.compare=[];renderCompareBar()}
+  function openCompare(){if(S.compare.length<2)return toast("Select at least 2 businesses to compare");
+    const rows=["Rating","Ratings count","Category","Area","Since","Verified","Services","Call"];
+    const bs=S.compare.map(id=>B.find(x=>x.id==id));
+    let html=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">Compare businesses</h2><button class="btn" onclick="closeCompare()">Close</button></div><table><thead><tr><th></th>${bs.map(b=>`<th><img src="${b.img}"><div>${esc(b.name)}</div></th>`).join('')}</tr></thead><tbody>`;
+    html+=`<tr><td><b>Rating</b></td>${bs.map(b=>`<td>${star(b)}</td>`).join('')}</tr>`;
+    html+=`<tr><td><b>Category</b></td>${bs.map(b=>`<td>${esc(b.cat)}</td>`).join('')}</tr>`;
+    html+=`<tr><td><b>Area</b></td>${bs.map(b=>`<td>${esc(b.area)}</td>`).join('')}</tr>`;
+    html+=`<tr><td><b>Since</b></td>${bs.map(b=>`<td>${b.since}</td>`).join('')}</tr>`;
+    html+=`<tr><td><b>Verified</b></td>${bs.map(b=>`<td>${b.v?'<i class="bi bi-patch-check-fill vf"></i> Yes':'—'}</td>`).join('')}</tr>`;
+    html+=`<tr><td><b>Services</b></td>${bs.map(b=>`<td>${b.svc.map(s=>`<span class="tag">${esc(s)}</span>`).join(' ')}</td>`).join('')}</tr>`;
+    html+=`<tr><td><b>Contact</b></td>${bs.map(b=>`<td><a class="btn g sm" href="tel:${b.ph}"><i class="bi bi-telephone-fill"></i> Call</a></td>`).join('')}</tr>`;
+    html+=`</tbody></table>`;
+    $("compareBody").innerHTML=html;$("compareModal").classList.add('on');
+  }
+  function closeCompare(){$("compareModal").classList.remove('on')}
+
+  /* ================= LIST RENDER ================= */
+  function draw(){
+    $("fc").innerHTML=opts(C.map(c=>c[0]),"All categories");$("fc").value=S.cat;
+    $("fa").innerHTML=opts(A,"All areas");$("fa").value=S.area;
+    $("so").value=S.sort;$("cv").classList.toggle("on",!!S.ver);
+    $("minRLbl").textContent=S.minR?S.minR+"+":"Any";
+    const q=(S.q||"").trim().toLowerCase();
+    let l=B.filter(b=>{
+      const hay=[b.name,b.cat,b.sub,b.area].join(" ").toLowerCase();
+      return(!q||hay.includes(q))&&(!S.cat||b.cat===S.cat)&&(!S.area||b.area===S.area)&&(!S.ver||!!b.v)&&(b.r>=S.minR);
+    });
+    if(S.sort=="rat")l.sort((a,b)=>b.r-a.r);
+    if(S.sort=="az")l.sort((a,b)=>a.name.localeCompare(b.name));
+    if(S.sort=="likes")l.sort((a,b)=>b.likes-a.likes);
+
+    const what=q?q.replace(/^./,c=>c.toUpperCase()):(S.cat||"Businesses");
+    $("lt").textContent=`${what} in ${S.area||"Surat"}`;$("bc").textContent=what;
+
+    $("res").innerHTML=l.length?l.map(b=>{
+      const inCmp=S.compare.includes(b.id);
+      return`<div class="card item"><img src="${b.img}" alt="" onclick="detail(${b.id})"><div>
+        <h3 onclick="detail(${b.id})">${esc(b.name)}${b.v?'<i class="bi bi-patch-check-fill vf" title="Verified"></i>':''}</h3>
+        <div class="meta">${star(b)}</div>
+        <div class="meta"><span><i class="bi bi-geo-alt"></i> ${esc(b.area)}, Surat</span><span class="open">Open now</span><span>${new Date().getFullYear()-b.since} yrs in business</span></div>
+        <div class="meta">${b.svc.map(s=>`<span class="tag">${esc(s)}</span>`).join("")}</div>
+        <div class="acts"><a class="btn g" href="tel:${b.ph}"><i class="bi bi-telephone-fill"></i> ${b.ph.slice(0,5)}XXXXX</a><a class="btn w" href="https://wa.me/91${b.ph}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a><button class="btn o" onclick="detail(${b.id})">View</button><button class="btn sm" onclick="toggleCompare(${b.id},event)" style="${inCmp?'border-color:var(--blue);color:var(--blue)':''}"><i class="bi bi-${inCmp?'check2-square':'plus-square'}"></i> Compare</button></div></div>
+        <button class="like ${LIKES.has(b.id)?'on':''}" onclick="toggleLike(${b.id},event)"><i class="bi bi-heart${LIKES.has(b.id)?'-fill':''}"></i> ${b.likes}</button></div>`}).join("")
+      :`<div class="card empty"><h3>No businesses found${q?` for "${esc(q)}"`:""}</h3>Try a different keyword or clear a filter.<br><br><button class="btn o" onclick="clearSearch()">Clear search & filters</button></div>`;
+
+    if(S.view==='map')renderMap(l);
+    $("mapwrap").style.display=S.view==='map'?'block':'none';
+    $("res").style.display=S.view==='map'?'none':'block';
+  }
+
+  function renderMap(l){
+    let html=`<div class="road" style="left:0;right:0;top:30%;height:14px"></div>
+      <div class="road" style="left:0;right:0;top:65%;height:10px"></div>
+      <div class="road" style="top:0;bottom:0;left:25%;width:12px"></div>
+      <div class="road" style="top:0;bottom:0;left:70%;width:10px"></div>`;
+    l.forEach((b,i)=>{
+      const x=8+(i*13)%82,y=15+((i*29)%70);
+      html+=`<div class="map-pin ${b.v?'v':''}" style="left:${x}%;top:${y}%" onclick="detail(${b.id})">${esc(b.name.split(' ')[0])} · ${b.r}★</div>`;
+    });
+    if(!l.length)html+=`<div style="position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)">No results on map</div>`;
+    $("mapview").innerHTML=html;
+  }
+
+  /* view toggle */
+  document.querySelectorAll('#viewToggle button').forEach(btn=>{
+    btn.onclick=()=>{
+      document.querySelectorAll('#viewToggle button').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');S.view=btn.dataset.v;draw();
+    };
+  });
+
+  /* ================= DETAIL ================= */
+  let currentDetailId=null;
+  function detail(id,push=true){
+    const b=B.find(x=>x.id==id);currentDetailId=id;
+    $("dbc").textContent=b.name;
+    $("dg").innerHTML=`<img src="${b.img}" alt=""><div><img src="${b.img}" style="filter:saturate(.8)" alt=""><img src="${b.img}" style="filter:brightness(.9)" alt=""></div>`;
+    $("dn").innerHTML=esc(b.name)+(b.v?'<i class="bi bi-patch-check-fill vf"></i>':'');
+    $("dm").innerHTML=`${star(b)}<span><i class="bi bi-geo-alt"></i> ${esc(b.area)}, Surat</span><span class="tag">${esc(b.sub)}</span>`;
+    $("da").innerHTML=`<a class="btn g" href="tel:${b.ph}"><i class="bi bi-telephone-fill"></i> Call ${b.ph}</a><a class="btn w" href="https://wa.me/91${b.ph}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a><button class="btn ${LIKES.has(b.id)?'d':''}" onclick="toggleLike(${b.id})"><i class="bi bi-heart${LIKES.has(b.id)?'-fill':''}"></i> ${LIKES.has(b.id)?'Liked':'Like'} (${b.likes})</button><button class="btn" onclick="toast('Saved to your list')"><i class="bi bi-bookmark"></i> Save</button><button class="btn o" onclick="toggleCompare(${b.id})"><i class="bi bi-plus-square"></i> Compare</button>`;
+    $("dab").textContent=`${b.name} is a ${b.v?"verified ":""}${b.sub.toLowerCase()} serving ${b.area} and nearby areas of Surat since ${b.since}. Contact them directly for prices, availability and appointments.`;
+    $("ds").innerHTML=b.svc.map(s=>`<div><i class="bi bi-check-circle-fill"></i>${esc(s)}</div>`).join("");
+    const bd=D.filter(d=>d.bid==id);
+    $("ddeals").innerHTML=bd.length?bd.map(d=>`<div class="deal" style="margin-bottom:10px"><div class="tag-d">${d.off}</div><h4 style="padding-right:0">${esc(d.title)}</h4><div class="desc">${esc(d.desc)}</div><div class="price"><b>${d.price===0?'FREE':'₹'+d.price}</b><s>₹${d.mrp}</s></div><button class="btn g sm" onclick="toast('Deal claimed – show this page at the business')"><i class="bi bi-tag-fill"></i> Claim deal</button></div>`).join(""):`<p style="color:var(--mute)">No active deals today. Check back soon.</p>`;
+    renderReviews(id);
+    $("dad").innerHTML=`<i class="bi bi-geo-alt"></i> ${esc(b.area)} Main Road, Surat, Gujarat`;
+    document.querySelectorAll("#tabs a").forEach((a,i)=>a.classList.toggle("on",i==0));
+    ["s-about","s-svc","s-deals","s-rev"].forEach((sid,i)=>$(sid).style.display=i==0?"block":"none");
+    if(push)go("detail",push);else{$("v-detail").style.display='block'}
+  }
+
+  /* ================= REVIEWS ================= */
+  function getReviews(bid){
+    const seed=SEED_REVIEWS[bid]||[];
+    const mine=USER_REVIEWS[bid]||[];
+    return [...mine.map(r=>({author:r.author,text:r.text,date:"just now",stars:r.stars,user:true})),...seed.map(r=>({author:r[0],text:r[1],date:r[2],stars:r[3]}))];
+  }
+  function renderReviews(bid){
+    const revs=getReviews(bid);
+    $("revCount").textContent=`(${revs.length})`;
+    const avg=revs.length?(revs.reduce((a,r)=>a+r.stars,0)/revs.length).toFixed(1):"—";
+    const dist=[0,0,0,0,0];revs.forEach(r=>dist[r.stars-1]++);
+    const total=revs.length||1;
+    let sumHtml=`<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+      <div style="text-align:center"><div style="font-size:36px;font-weight:700">${avg}</div><div class="starpick" style="font-size:14px;pointer-events:none">${[1,2,3,4,5].map(i=>`<i class="bi bi-star${i<=Math.round(avg)?'-fill':''} on" style="font-size:14px;color:${i<=Math.round(avg)?'var(--amber)':'var(--line)'}"></i>`).join('')}</div><div style="font-size:11px;color:var(--mute)">${revs.length} reviews</div></div>
+      <div style="flex:1;min-width:200px">${[5,4,3,2,1].map(s=>`<div class="rbar"><span style="width:24px">${s}★</span><div class="track"><div class="fill" style="width:${(dist[s-1]/total*100)}%"></div></div><span style="width:32px;text-align:right">${dist[s-1]}</span></div>`).join('')}</div>
+    </div>`;
+    $("ratingSummary").innerHTML=sumHtml;
+    $("dr").innerHTML=revs.length?revs.map(r=>`<div class="rev"><div class="rhead"><b>${esc(r.author)}</b><span class="rate ${r.stars<4.5?'m':''}">${r.stars} <i class="bi bi-star-fill" style="font-size:10px"></i></span>${r.user?'<span class="tag" style="background:rgba(31,91,216,.1);color:var(--blue)">You</span>':''}<span class="date">${esc(r.date)}</span></div><div class="rtext">${esc(r.text)}<span class="like-rev" style="color:var(--mute);font-size:12px;cursor:pointer;margin-left:8px" onclick="toast('Thanks for the feedback')"><i class="bi bi-hand-thumbs-up"></i> Helpful</span></div></div>`).join(""):`<p style="color:var(--mute)">No reviews yet — be the first!</p>`;
+  }
+
+  let selectedStars=0;
+  function initStarPicker(){
+    const wrap=$("starpick");
+    wrap.querySelectorAll('i').forEach(el=>{
+      el.onmouseenter=()=>{const s=+el.dataset.s;wrap.querySelectorAll('i').forEach(x=>x.classList.toggle('on',+x.dataset.s<=s))};
+      el.onmouseleave=()=>{wrap.querySelectorAll('i').forEach(x=>x.classList.toggle('on',+x.dataset.s<=selectedStars))};
+      el.onclick=()=>{selectedStars=+el.dataset.s;wrap.querySelectorAll('i').forEach(x=>x.classList.toggle('on',+x.dataset.s<=selectedStars))};
+    });
+  }
+  function submitReview(){
+    if(!selectedStars)return toast("Please select a star rating");
+    const txt=$("revText").value.trim();if(!txt)return toast("Please write a short review");
+    if(!USER_REVIEWS[currentDetailId])USER_REVIEWS[currentDetailId]=[];
+    USER_REVIEWS[currentDetailId].unshift({author:"You",text:txt,stars:selectedStars});
+    localStorage.setItem('ssn_reviews',JSON.stringify(USER_REVIEWS));
+    $("revText").value="";selectedStars=0;$("starpick").querySelectorAll('i').forEach(x=>x.classList.remove('on'));
+    renderReviews(currentDetailId);toast("Review posted — thank you!");
+  }
+
+  /* ================= BOOKING ================= */
+  function openBooking(){
+    const b=B.find(x=>x.id===currentDetailId);
+    const today=new Date();const dates=[];
+    for(let i=1;i<=5;i++){const d=new Date(today);d.setDate(today.getDate()+i);dates.push(d)}
+    const slots=["10:00 AM","11:30 AM","1:00 PM","3:30 PM","5:00 PM","6:30 PM"];
+    $("bookingBody").innerHTML=`
+      <h3><i class="bi bi-calendar-check" style="color:var(--blue)"></i> Book appointment</h3>
+      <div class="sub" style="color:var(--mute);font-size:13px;margin-bottom:14px">${esc(b.name)} · ${esc(b.area)}</div>
+      <div class="f"><label>Choose date</label><div class="slots" id="dateSlots">${dates.map((d,i)=>`<div class="slot" data-i="${i}" onclick="selDate(this)">${d.toLocaleDateString('en-IN',{weekday:'short'})}<br><b>${d.getDate()} ${d.toLocaleDateString('en-IN',{month:'short'})}</b></div>`).join('')}</div></div>
+      <div class="f"><label>Choose time</label><div class="slots" id="timeSlots">${slots.map(s=>`<div class="slot" onclick="selTime(this)">${s}</div>`).join('')}</div></div>
+      <div class="f"><label>Your name</label><input id="bkNm" placeholder="Full name"></div>
+      <div class="f"><label>Mobile number</label><input id="bkPh" type="tel" placeholder="10-digit mobile"></div>
+      <div class="f"><label>Notes (optional)</label><textarea id="bkNote" rows="2" placeholder="Any specific requirement…"></textarea></div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn p" style="flex:1;justify-content:center" onclick="confirmBooking()"><i class="bi bi-check2"></i> Confirm booking</button>
+        <button class="btn" onclick="closeBooking()">Cancel</button>
+      </div>`;
+    $("bookingModal").classList.add('on');
+  }
+  function selDate(el){document.querySelectorAll('#dateSlots .slot').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+  function selTime(el){document.querySelectorAll('#timeSlots .slot').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+  function confirmBooking(){
+    const d=document.querySelector('#dateSlots .slot.on');
+    const t=document.querySelector('#timeSlots .slot.on');
+    const nm=$("bkNm").value.trim(),ph=$("bkPh").value.trim();
+    if(!d)return toast("Please choose a date");
+    if(!t)return toast("Please choose a time");
+    if(!nm)return toast("Please enter your name");
+    if(!/^\d{10}$/.test(ph))return toast("Enter a valid 10-digit mobile number");
+    closeBooking();toast(`Booking confirmed: ${nm}, ${d.textContent.trim()} at ${t.textContent.trim()}`);
+  }
+  function closeBooking(){$("bookingModal").classList.remove('on')}
+
+  /* ================= ENQUIRE / REG ================= */
+  function enquire(){if(!$("em").value.trim())return toast("Enter your mobile number");toast("Enquiry sent. Businesses will call you soon.")}
+  function reg(){if(!$("rb").value.trim()||!$("rc").value)return toast("Enter business name and category");toast("Submitted for review: "+$("rb").value)}
+
+  /* ================= HOME RENDER ================= */
+  function renderFeat(){
+    const top = B.filter(b=>b.r>=4.4).sort((a,b)=>b.r-a.r);
+    $("feat").innerHTML=top.map(b=>`<div class="fc" onclick="detail(${b.id})"><img src="${b.img}" alt=""><div><h4>${esc(b.name)}${b.v?' <i class="bi bi-patch-check-fill vf"></i>':''}</h4><div class="meta" style="margin:0">${star(b)}</div><div class="meta" style="margin:4px 0 0"><i class="bi bi-geo-alt"></i> ${esc(b.area)}, Surat · ${esc(b.sub)} · <i class="bi bi-heart-fill" style="color:var(--red)"></i> ${b.likes}</div></div></div>`).join("");
+  }
+
+  /* ================= FEEDBACK ================= */
+  let fbStars=0;
+  function initFeedback(){
+    const wrap=$("fbStars");if(!wrap)return;
+    wrap.querySelectorAll("i").forEach(el=>{
+      el.onmouseenter=()=>{const s=+el.dataset.s;wrap.querySelectorAll("i").forEach(x=>x.classList.toggle("on",+x.dataset.s<=s))};
+      el.onmouseleave=()=>{wrap.querySelectorAll("i").forEach(x=>x.classList.toggle("on",+x.dataset.s<=fbStars))};
+      el.onclick=()=>{fbStars=+el.dataset.s;wrap.querySelectorAll("i").forEach(x=>x.classList.toggle("on",+x.dataset.s<=fbStars))};
+    });
+  }
+  function submitFeedback(){
+    if(!fbStars)return toast("Please select a star rating");
+    const msg=($("fbMsg").value||"").trim();
+    if(!msg)return toast("Please write a short message");
+    const tags=[...document.querySelectorAll("#fbTags input:checked")].map(x=>x.value);
+    const entry={stars:fbStars,tags,msg,name:($("fbName").value||"").trim(),contact:($("fbContact").value||"").trim(),at:new Date().toISOString()};
+    const all=JSON.parse(localStorage.getItem("ssn_feedback")||"[]");all.push(entry);
+    localStorage.setItem("ssn_feedback",JSON.stringify(all));
+    toast("Thank you! Your feedback has been received.");
+    resetFeedback();
+  }
+  function resetFeedback(){
+    fbStars=0;$("fbStars").querySelectorAll("i").forEach(x=>x.classList.remove("on"));
+    $("fbName").value="";$("fbContact").value="";$("fbMsg").value="";
+    document.querySelectorAll("#fbTags input:checked").forEach(x=>x.checked=false);
+  }
+
+  /* ================= INIT ================= */
+  loadLikes();
+  $("cats").innerHTML=C.map(c=>`<div class="cat" onclick="catGo('${c[0]}')"><i class="bi ${c[1]}" style="background:${c[2]};color:${c[3]}"></i><span>${esc(c[0])}</span><small>${B.filter(b=>b.cat==c[0]).length} listed</small></div>`).join("");
+  $("areas").innerHTML=A.map(a=>`<a class="chip" onclick="areaGo('${a}')"><i class="bi bi-geo-alt"></i> ${a}</a>`).join("");
+  renderFeat();
+  $("rc").innerHTML=opts(C.map(c=>c[0]),"Select category");$("ra").innerHTML=opts(A,"Select area");
+  $("at").innerHTML=B.slice(0,5).map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.cat)}</td><td>${esc(b.area)}</td><td><span class="st ${b.v?'a':'p'}">${b.v?'Approved':'Pending'}</span></td><td><button class="btn sm">${b.v?'View':'Approve'}</button></td></tr>`).join("");
+  renderNotifs();initStarPicker();bindAC("q1","ac1");bindAC("q2","ac2");bindAC("qMobile","acMobile");initFeedback();
+
+  /* ================= TABS ================= */
+  document.querySelectorAll("#tabs a").forEach(a=>{
+    a.onclick=()=>{
+      document.querySelectorAll("#tabs a").forEach(x=>x.classList.remove("on"));
+      a.classList.add("on");
+      ["s-about","s-svc","s-deals","s-rev"].forEach(sid=>$(sid).style.display="none");
+      const t=a.dataset.tab;if(t)$(t).style.display="block";
+    };
+  });
+
+  /* ================= HISTORY ================= */
+  window.addEventListener("popstate",e=>{const v=(e.state&&e.state.view)||(location.hash?location.hash.slice(1):"home");go(v,false)});
+  window.addEventListener("hashchange",()=>{const v=location.hash?location.hash.slice(1):"home";if(["home","list","detail","register","login","admin","about"].includes(v))go(v,false)});
+
+  (function initFromHash(){
+    const v=location.hash?location.hash.slice(1):"home";
+    const valid=["home","list","detail","register","login","admin","about"].includes(v)?v:"home";
+    S.curView=valid;
+    ["home","list","detail","register","login","admin","about"].forEach(x=>$("v-"+x).style.display=(x==valid?"block":"none"));
+    const hs=$("hsearch");hs.style.display=(valid==="home"||valid==="about")?"none":"flex";
+    document.querySelector("footer").style.display=(valid=="admin"?"none":"block");
+    if(valid=="list")draw();
+    history.replaceState({view:valid},"","#"+valid);
+  })();
+  </script>
+  </body>
+  </html>
